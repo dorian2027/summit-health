@@ -31,7 +31,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en-GB" data-scroll-behavior="smooth">
       <body>
         <noscript>
-          <style>{`.reveal{opacity:1;transform:none}`}</style>
+          <style>{`.reveal,.climb-text li{opacity:1;transform:none}.climb,.climb-stage{height:auto}.climb-stage,.climb-text,.climb-text li{position:static}.climb-stage{padding:32px}.climb-text{display:grid;gap:28px}.climb-stage svg{display:none}`}</style>
         </noscript>
         <Header />
         <main>{children}</main>

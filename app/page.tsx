@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { Climb } from "@/components/Climb";
 import { MobileCta } from "@/components/MobileCta";
+import { Parallax } from "@/components/Parallax";
+import { programs } from "@/components/programs";
 import { site } from "@/components/site";
 import { Arrow, Button, cardStyles, CtaBand, delay, Eyebrow, IconTile } from "@/components/ui";
 import hero from "@/public/assets/dorian-hero.jpg";
@@ -20,21 +23,10 @@ const stats = [
   ["1-to-1", "plus group support"],
 ];
 
-const timeline = [
-  ["Rock bottom", "Stuck at the bottom of the hill", "I had to sit in the car while my family walked on without me. That was the moment I stopped ignoring the signs."],
-  ["Wake-up call", "There had to be another way", "I wanted to keep my thyroid and work with my biology. Functional medicine showed me how."],
-  ["Today", "I help people do the same", "I trained, left the corporate job, and built a practice around root-cause work. Now I help others find their way back."],
-];
-
 const steps = [
   ["Apply", "Tell me about your symptoms, what you've tried, and what you want to change. It takes about five minutes."],
   ["Book a discovery call", "If we're a good fit, you'll pick a time that works for you. We talk through your situation and your options."],
   ["Get your plan", "Together we build a programme around your root causes, with 1-to-1 sessions, group support and ongoing accountability."],
-];
-
-const programs = [
-  ["90", "/programs#formula", "The Symptom Reversal Formula", "A 90-day programme to build your root-cause plan and the habits to keep results long term."],
-  ["12", "/programs#accelerator", "Symptom Reversal Accelerator", "A 12-month programme for people who want to go further, optimise and build lasting mastery of their health."],
 ];
 
 const organization = {
@@ -78,16 +70,18 @@ export default function Home() {
             </div>
           </div>
           <div className="reveal relative w-[min(420px,100%)] justify-self-center wide:justify-self-end" style={delay(200)}>
+            <Parallax>
             <div className="aspect-4/5 overflow-hidden rounded-t-[200px] rounded-b-[28px] bg-ice shadow-lift">
-              <Image src={hero} alt="Dorian Soanes standing on a terrace, talking" preload placeholder="blur" sizes="(min-width: 460px) 420px, 92vw" className="size-full object-cover object-[50%_20%]" />
+              <Image src={hero} alt="Dorian Soanes standing on a terrace, talking" preload placeholder="blur" sizes="(min-width: 460px) 420px, 92vw" className="size-full scale-105 object-cover object-[50%_20%] [translate:calc(var(--px,0)*-6px)_calc(var(--py,0)*-6px)]" />
             </div>
-            <div className="absolute bottom-7 -left-3 flex max-w-[230px] animate-float items-center gap-3 rounded-[18px] bg-white py-3 pr-4 pl-3 text-[0.9rem] leading-[1.3] font-semibold shadow-soft">
+            <div className="absolute bottom-7 -left-3 flex max-w-[230px] animate-float items-center gap-3 rounded-[18px] bg-white py-3 pr-4 pl-3 text-[0.9rem] leading-[1.3] font-semibold shadow-soft [translate:calc(var(--px,0)*12px)_calc(var(--py,0)*12px)]">
               <Image src={mountain} alt="" sizes="44px" className="size-11 object-contain" />
               <div>
                 MSc Personalised Nutrition
                 <small className="block text-[0.78rem] font-medium text-muted">Trained in functional medicine</small>
               </div>
             </div>
+            </Parallax>
           </div>
         </div>
       </section>
@@ -111,14 +105,8 @@ export default function Home() {
             </p>
           </div>
         </div>
-        <div className="wrap mt-10 grid gap-[18px] wide:grid-cols-3">
-          {timeline.map(([tag, title, text], i) => (
-            <article key={tag} className={`reveal ${cardStyles}`} style={delay(i * 100)}>
-              <span className="mb-2 inline-block text-xs font-extrabold tracking-[0.12em] text-sun-deep uppercase">{tag}</span>
-              <h3>{title}</h3>
-              <p className="opacity-85">{text}</p>
-            </article>
-          ))}
+        <div className="mt-[clamp(48px,7vw,88px)]">
+          <Climb />
         </div>
       </section>
 
@@ -152,12 +140,12 @@ export default function Home() {
             <h2 className="reveal" style={delay(80)}>Find the right level of support</h2>
           </div>
           <div className="mt-10 grid gap-[22px] nav:grid-cols-2">
-            {programs.map(([num, href, title, text], i) => (
-              <div key={href} className="reveal" style={delay(i * 120)}>
-                <Link href={href} className={`group block h-full transition duration-450 ease-brand hover:-translate-y-1.5 hover:shadow-lift ${cardStyles}`}>
-                  <IconTile>{num}</IconTile>
-                  <h3>{title}</h3>
-                  <p className="text-muted">{text}</p>
+            {programs.map((p, i) => (
+              <div key={p.id} className="reveal" style={delay(i * 120)}>
+                <Link href={`/programs#${p.id}`} className={`group block h-full transition duration-450 ease-brand hover:-translate-y-1.5 hover:shadow-lift ${cardStyles}`}>
+                  <IconTile>{p.number}</IconTile>
+                  <h3>{p.title}</h3>
+                  <p className="text-muted">{p.summary}</p>
                   <p className="mt-[18px] flex gap-1.5 font-bold text-navy">
                     Learn more <Arrow className="group-hover:translate-x-1" />
                   </p>

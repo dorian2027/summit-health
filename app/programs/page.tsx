@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { MobileCta } from "@/components/MobileCta";
+import { programs } from "@/components/programs";
 import { Button, Crumb, CtaBand, delay, Eyebrow, pageHero } from "@/components/ui";
-import formula from "@/public/assets/mockup-formula.png";
-import vip from "@/public/assets/mockup-vip.png";
 
 export const metadata: Metadata = {
   title: "Programs",
@@ -11,39 +10,6 @@ export const metadata: Metadata = {
     "The Symptom Reversal Formula (90 days) and the Symptom Reversal Accelerator (12 months) with Dorian Soanes.",
   alternates: { canonical: "/programs" },
 };
-
-const programs = [
-  {
-    id: "formula",
-    badge: "90 days",
-    title: "The Symptom Reversal Formula",
-    lead: "Go from where you are now to clear next steps in 90 days. We find the root causes behind your symptoms and build a plan you can follow.",
-    points: [
-      "A personalised functional medicine coaching plan built around your root causes",
-      "1-to-1 sessions, group sessions, unlimited support and 24/7 health concierge",
-      "Understand the root causes and the strategies to improve or reverse them over time",
-      "Build the mindset, confidence and knowledge to keep your progress going",
-    ],
-    cta: "Apply for the Formula",
-    image: formula,
-    alt: "The Symptom Reversal Formula shown on a monitor, laptop, tablet and phone",
-  },
-  {
-    id: "accelerator",
-    badge: "12 months",
-    title: "The Symptom Reversal Accelerator",
-    lead: "For people who have completed the Formula, or are ready to optimise further. A year of systems, structure and support to reach the best health of your life.",
-    points: [
-      "Find out what's still holding back how good you feel",
-      "Develop a sustainable protocol aimed at your advanced health goals",
-      "Learn advanced interventions, and how to use them safely and sustainably",
-      "Build real mastery, so good health becomes an effortless part of your life",
-    ],
-    cta: "Apply for the Accelerator",
-    image: vip,
-    alt: "The Symptom Reversal Formula VIP shown on a monitor, laptop, tablet and phone",
-  },
-];
 
 const faqs = [
   ["Do I need to stop seeing my doctor?", "No. Keep your medical care in place. Your doctor manages diagnosis and any medication, and we work on nutrition and lifestyle alongside that. Never change or stop medication without speaking to your prescriber."],
