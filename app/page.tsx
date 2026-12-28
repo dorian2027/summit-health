@@ -5,6 +5,7 @@ import { MobileCta } from "@/components/MobileCta";
 import { Parallax } from "@/components/Parallax";
 import { programs } from "@/components/programs";
 import { site } from "@/components/site";
+import { Stories } from "@/components/Stories";
 import { Arrow, Button, cardStyles, CtaBand, delay, Eyebrow, IconTile } from "@/components/ui";
 import hero from "@/public/assets/dorian-hero.jpg";
 import family from "@/public/assets/family-kids.jpg";
@@ -166,6 +167,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <Stories />
 
       <section className="section">
         <div className="wrap">

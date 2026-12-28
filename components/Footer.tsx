@@ -1,7 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
+import { FaFacebookF, FaInstagram, FaLinkedinIn } from "react-icons/fa6";
 import logo from "@/public/assets/logo-horizontal.png";
-import { site } from "./site";
+import { showPrivacy, site } from "./site";
+
+const icons = { facebook: FaFacebookF, instagram: FaInstagram, linkedin: FaLinkedinIn };
 
 export function Footer() {
   return (
@@ -21,20 +24,24 @@ export function Footer() {
             <Link href="/">Home</Link>
             <Link href="/programs">Programs</Link>
             <a href="/application">Apply</a>
+            {showPrivacy && <Link href="/privacy">Privacy policy</Link>}
           </div>
           <div className="flex gap-2.5">
-            {site.socials.map((s) => (
+            {site.socials.map((s) => {
+              const Icon = icons[s.icon];
+              return (
               <a
                 key={s.href}
                 href={s.href}
                 target="_blank"
                 rel="noopener"
                 aria-label={s.label}
-                className="grid size-11 place-items-center rounded-[14px] bg-ice-soft text-[0.85rem] font-extrabold text-navy transition duration-300 ease-brand hover:-translate-y-[3px] hover:bg-sun-soft"
+                className="grid size-11 place-items-center rounded-[14px] bg-ice-soft text-[1.15rem] text-navy transition duration-300 ease-brand hover:-translate-y-[3px] hover:bg-sun-soft"
               >
-                {s.short}
+                <Icon aria-hidden="true" />
               </a>
-            ))}
+              );
+            })}
           </div>
         </div>
       </div>

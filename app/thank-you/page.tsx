@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { site } from "@/components/site";
-import { Button, cardStyles, CtaBand, delay, Eyebrow, IconTile, pageHero } from "@/components/ui";
+import { cardStyles, delay, Eyebrow, IconTile, pageHero } from "@/components/ui";
 import mountain from "@/public/assets/icon-mountain.png";
 
 export const metadata: Metadata = { title: "Application received", robots: { index: false } };
@@ -27,13 +26,6 @@ export default function ThankYou() {
         </div>
       </section>
       <section className="section pt-6">
-        <div className="wrap">
-          <CtaBand title="Want to book your call now?" lead="Pick a time that suits you.">
-            <Button href={site.bookingUrl} arrow>Book your free call</Button>
-          </CtaBand>
-        </div>
-      </section>
-      <section className="section">
         <div className="wrap text-center">
           <Eyebrow>What happens next</Eyebrow>
           <div className="mt-6 grid gap-[18px] nav:grid-cols-3">

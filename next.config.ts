@@ -19,6 +19,7 @@ const config: NextConfig = {
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
         ],
       },
+      { source: "/stories/(.*)", headers: [{ key: "Cache-Control", value: "public, max-age=2592000" }] },
       { source: "/assets/(.*)", headers: [{ key: "Cache-Control", value: "public, max-age=2592000" }] },
     ];
   },
