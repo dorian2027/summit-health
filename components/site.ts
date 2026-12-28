@@ -15,4 +15,4 @@ export const site = {
   ],
 } as const;
 
-export const showPrivacy = site.privacyApproved || process.env.VERCEL_ENV !== "production";
+export const showPrivacy = site.privacyApproved || process.env.VERCEL_ENV === "preview" || process.env.NODE_ENV === "development";

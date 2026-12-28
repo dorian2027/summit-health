@@ -15,3 +15,11 @@ Next.js and Tailwind CSS, hosted on Vercel. Forms, booking, the member portal an
 - Error alerts: set `NEXT_PUBLIC_SENTRY_DSN` in Vercel, then redeploy
 
 Pushing to a branch creates a Vercel preview. Merging to `main` publishes the live site.
+
+## If Vercel pauses the site
+
+The same site can run on Cloudflare. `npm run build:cloudflare` writes it to `out/`, and
+`wrangler.jsonc` tells Cloudflare how to serve it. Cloudflare build settings: build command
+`npm run build:cloudflare`, deploy command `npx wrangler deploy`, variable `NEXT_PUBLIC_SENTRY_DSN`.
+Then point the domain at Cloudflare. Leave the MX, TXT, `mail`, `book`, `apply` and `members`
+DNS records exactly as they are.
