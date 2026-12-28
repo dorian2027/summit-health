@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { site } from "@/components/site";
+import { showPrivacy, site } from "@/components/site";
 import { Crumb, delay, Eyebrow, pageHero } from "@/components/ui";
 
 export const metadata: Metadata = {
@@ -49,6 +49,12 @@ export default function Application() {
                 </li>
               ))}
             </ul>
+            {showPrivacy && (
+              <p className="reveal mt-6 text-[0.92rem] text-muted">
+                Before you apply, see how we look after your information in our{" "}
+                <a href="/privacy" className="font-semibold text-navy underline">privacy policy</a>.
+              </p>
+            )}
           </div>
 
           <div className="reveal rounded-[28px] bg-white p-[clamp(20px,4vw,40px)] shadow-lift" style={delay(160)}>

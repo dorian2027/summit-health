@@ -1,5 +1,6 @@
 import "@fontsource-variable/plus-jakarta-sans";
 import "./globals.css";
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Footer } from "@/components/Footer";
@@ -20,8 +21,9 @@ export const metadata: Metadata = {
     type: "website",
     siteName: site.name,
     locale: "en_GB",
-    images: "/assets/dorian-hero.jpg",
+    images: { url: "/assets/share.jpg", width: 1200, height: 630, alt: "Dorian Soanes, Summit Health" },
   },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = { viewportFit: "cover", themeColor: "#2b3166", colorScheme: "light" };
@@ -37,6 +39,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <main>{children}</main>
         <Footer />
         <RevealOnScroll />
+        <Analytics />
       </body>
     </html>
   );
