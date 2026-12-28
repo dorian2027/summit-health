@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { Climb } from "@/components/Climb";
 import { MobileCta } from "@/components/MobileCta";
 import { Parallax } from "@/components/Parallax";
 import { programs } from "@/components/programs";
@@ -21,6 +20,12 @@ const stats = [
   ["Hundreds", "of clients worked with"],
   ["12+", "countries"],
   ["1-to-1", "plus group support"],
+];
+
+const timeline = [
+  ["Rock bottom", "Stuck at the bottom of the hill", "I had to sit in the car while my family walked on without me. That was the moment I stopped ignoring the signs."],
+  ["Wake-up call", "There had to be another way", "I wanted to keep my thyroid and work with my biology. Functional medicine showed me how."],
+  ["Today", "I help people do the same", "I trained, left the corporate job, and built a practice around root-cause work. Now I help others find their way back."],
 ];
 
 const steps = [
@@ -105,8 +110,14 @@ export default function Home() {
             </p>
           </div>
         </div>
-        <div className="mt-[clamp(48px,7vw,88px)]">
-          <Climb />
+        <div className="wrap mt-10 grid gap-[18px] wide:grid-cols-3">
+          {timeline.map(([tag, title, text], i) => (
+            <article key={tag} className={`reveal ${cardStyles}`} style={delay(i * 100)}>
+              <span className="mb-2 inline-block text-xs font-extrabold tracking-[0.12em] text-sun-deep uppercase">{tag}</span>
+              <h3>{title}</h3>
+              <p className="opacity-85">{text}</p>
+            </article>
+          ))}
         </div>
       </section>
 
