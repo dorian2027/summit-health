@@ -1,6 +1,6 @@
 import type { NextConfig } from "next";
 
-const config: NextConfig = {
+const vercelConfig: NextConfig = {
   poweredByHeader: false,
   // Old .html addresses keep working
   async redirects() {
@@ -25,4 +25,8 @@ const config: NextConfig = {
   },
 };
 
-export default config;
+// Standby copy for Cloudflare: plain files in out/. Cloudflare handles clean
+// addresses itself and reads its headers from cloudflare/_headers.
+const cloudflareConfig: NextConfig = { output: "export", images: { unoptimized: true } };
+
+export default process.env.STATIC_EXPORT ? cloudflareConfig : vercelConfig;

@@ -9,6 +9,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "build:cloudflare": "STATIC_EXPORT=1 next build && node cloudflare/finish.mjs",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
